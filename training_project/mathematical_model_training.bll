@@ -1,0 +1,457 @@
+# Mathematical Model Training Configuration
+# Complete BrainLL configuration for training a mathematical model
+# This includes neural architecture, learning protocols, and automatic saving
+
+# Global configuration
+global {
+    simulation_time = 300000.0;  # 5 minutes of training
+    time_step = 0.1;
+    learning_enabled = true;
+    plasticity_enabled = true;
+    memory_optimization = true;
+    gpu_acceleration = true;
+    parallel_processing = true;
+    random_seed = 42;
+    debug_mode = false;
+    verbose_logging = true;
+    mode = "AGI";  # Use AGI mode instead of BIO mode
+    realism_level = "low";  # Low realism for AGI mode
+    mathematical_precision = "high";
+    auto_population_creation = true;
+}
+
+# Define neuron types for mathematical processing
+neuron_type input_processor {
+    model = "lif";
+    threshold = -55.0;
+    reset_potential = -70.0;
+    resting_potential = -65.0;
+    membrane_resistance = 10.0;
+    membrane_capacitance = 1.0;
+    refractory_period = 2.0;
+    stdp_enabled = true;
+    stdp_window = 20.0;
+    adaptation_enabled = true;
+}
+
+neuron_type hidden_processor {
+    model = "adaptive_lif";
+    threshold = -50.0;
+    reset_potential = -70.0;
+    resting_potential = -65.0;
+    membrane_resistance = 15.0;
+    membrane_capacitance = 1.2;
+    refractory_period = 1.5;
+    adaptation_strength = 0.1;
+    stdp_enabled = true;
+    stdp_window = 25.0;
+    homeostasis_enabled = true;
+    target_rate = 10.0;
+}
+
+neuron_type output_processor {
+    model = "lif";
+    threshold = -45.0;
+    reset_potential = -70.0;
+    resting_potential = -65.0;
+    membrane_resistance = 12.0;
+    membrane_capacitance = 1.1;
+    refractory_period = 1.0;
+    stdp_enabled = true;
+    stdp_window = 15.0;
+    output_scaling = 1.0;
+}
+
+neuron_type memory_cell {
+    model = "lstm_neuron";
+    threshold = -50.0;
+    reset_potential = -70.0;
+    resting_potential = -65.0;
+    memory_decay = 0.95;
+    forget_gate_bias = 1.0;
+    input_gate_bias = 0.0;
+    output_gate_bias = 0.0;
+    cell_state_scaling = 1.0;
+}
+
+# Define network regions for mathematical computation
+region mathematical_processor {
+    description = "Mathematical processing region"
+    coordinates = [0.0, 0.0, 0.0]
+    size = [20.0, 20.0, 10.0]
+    default_neuron_type = "input_processor"
+    
+    # Input layer for receiving mathematical data
+    population input_layer {
+        type = "input_processor"
+        neurons = 128
+        topology = "grid"
+        dimensions = [16, 8]
+    }
+    
+    # Hidden layers for processing
+    population hidden_layer1 {
+        type = "hidden_processor"
+        neurons = 256
+        topology = "grid"
+        dimensions = [16, 16]
+    }
+    
+    population hidden_layer2 {
+        type = "hidden_processor"
+        neurons = 256
+        topology = "grid"
+        dimensions = [16, 16]
+    }
+    
+    population hidden_layer3 {
+        type = "hidden_processor"
+        neurons = 128
+        topology = "grid"
+        dimensions = [16, 8]
+    }
+    
+    # Output layer for mathematical results
+    population output_layer {
+        type = "output_processor"
+        neurons = 64
+        topology = "grid"
+        dimensions = [8, 8]
+    }
+}
+
+# Memory system for storing learned patterns
+region memory_system {
+    description = "Memory processing region"
+    coordinates = [0.0, 0.0, 10.0]
+    size = [15.0, 15.0, 8.0]
+    default_neuron_type = "memory_cell"
+    
+    population working_memory {
+        type = "memory_cell"
+        neurons = 128
+        topology = "grid"
+        dimensions = [16, 8]
+    }
+    
+    population long_term_memory {
+        type = "memory_cell"
+        neurons = 256
+        topology = "grid"
+        dimensions = [16, 16]
+    }
+}
+
+# Define connections between layers
+connect input_to_hidden1 {
+    source = "mathematical_processor.input_layer";
+    target = "mathematical_processor.hidden_layer1";
+    pattern = "all_to_all";
+    connection_probability = 0.8;
+    weight = 0.5;
+    weight_distribution = "normal";
+    weight_std = 0.1;
+    delay = 1.0;
+    plasticity_enabled = true;
+    learning_rule = "stdp";
+    tau_plus = 20.0;
+    tau_minus = 20.0;
+    A_plus = 0.01;
+    A_minus = 0.012;
+    w_max = 1.0;
+    w_min = 0.0;
+}
+
+connect hidden1_to_hidden2 {
+    source = "mathematical_processor.hidden_layer1";
+    target = "mathematical_processor.hidden_layer2";
+    pattern = "all_to_all";
+    connection_probability = 0.7;
+    weight = 0.4;
+    weight_distribution = "normal";
+    weight_std = 0.08;
+    delay = 1.0;
+    plasticity_enabled = true;
+    learning_rule = "stdp";
+    tau_plus = 20.0;
+    tau_minus = 20.0;
+    A_plus = 0.008;
+    A_minus = 0.01;
+    w_max = 1.0;
+    w_min = 0.0;
+}
+
+connect hidden2_to_hidden3 {
+    source = "mathematical_processor.hidden_layer2";
+    target = "mathematical_processor.hidden_layer3";
+    pattern = "all_to_all";
+    connection_probability = 0.7;
+    weight = 0.4;
+    weight_distribution = "normal";
+    weight_std = 0.08;
+    delay = 1.0;
+    plasticity_enabled = true;
+    learning_rule = "stdp";
+}
+
+connect hidden3_to_output {
+    source = "mathematical_processor.hidden_layer3";
+    target = "mathematical_processor.output_layer";
+    pattern = "all_to_all";
+    connection_probability = 0.9;
+    weight = 0.6;
+    weight_distribution = "normal";
+    weight_std = 0.1;
+    delay = 1.0;
+    plasticity_enabled = true;
+    learning_rule = "backpropagation";
+}
+
+# Memory connections
+connect hidden_to_working_memory {
+    source = "mathematical_processor.hidden_layer2";
+    target = "memory_system.working_memory";
+    pattern = "sparse_random";
+    connection_probability = 0.3;
+    weight = 0.3;
+    delay = 2.0;
+    plasticity_enabled = true;
+    learning_rule = "hebbian";
+}
+
+connect working_to_longterm_memory {
+    source = "memory_system.working_memory";
+    target = "memory_system.long_term_memory";
+    pattern = "sparse_random";
+    connection_probability = 0.4;
+    weight = 0.4;
+    delay = 3.0;
+    plasticity_enabled = true;
+    learning_rule = "hebbian";
+}
+
+# Input interface for mathematical data
+input_interface mathematical_input {
+    target_population = "mathematical_processor.input_layer";
+    type = "pattern_sequence";
+    encoding = "rate_coding";
+    max_rate = 100.0;
+    min_rate = 0.0;
+    noise_level = 0.05;
+    normalization = "min_max";
+    update_frequency = 10.0;
+}
+
+# Output interface for results
+output_interface mathematical_output {
+    source_population = "mathematical_processor.output_layer";
+    type = "classification";
+    decoding = "rate_coding";
+    classes = ["result_class_1", "result_class_2", "result_class_3", "result_class_4"];
+    smoothing = "exponential";
+    smoothing_factor = 0.1;
+    threshold = 0.5;
+}
+
+# Supervised learning protocol for mathematical functions
+learning_protocol mathematical_learning {
+    type = "supervised";
+    target_populations = [
+        "mathematical_processor.hidden_layer1",
+        "mathematical_processor.hidden_layer2",
+        "mathematical_processor.hidden_layer3",
+        "mathematical_processor.output_layer"
+    ];
+    loss_function = "mse";
+    optimizer = "adam";
+    learning_rate = 0.001;
+    momentum = 0.9;
+    beta1 = 0.9;
+    beta2 = 0.999;
+    epsilon = 1e-8;
+    batch_size = 32;
+    epochs = 500;
+    validation_split = 0.2;
+    early_stopping = true;
+    patience = 50;
+    weight_decay = 0.0001;
+    gradient_clipping = 1.0;
+    learning_rate_schedule = "exponential_decay";
+    decay_rate = 0.95;
+    decay_steps = 100;
+}
+
+# Reinforcement learning for optimization
+learning_protocol optimization_learning {
+    type = "reinforcement";
+    agent_population = "mathematical_processor.output_layer";
+    action_population = "mathematical_processor.hidden_layer3";
+    value_population = "memory_system.working_memory";
+    algorithm = "q_learning";
+    learning_rate = 0.01;
+    discount_factor = 0.95;
+    epsilon = 0.1;
+    epsilon_decay = 0.995;
+    min_epsilon = 0.01;
+    replay_buffer_size = 10000;
+    target_update_frequency = 100;
+    episodes = 1000;
+    steps_per_episode = 200;
+}
+
+# Unsupervised learning for pattern discovery
+learning_protocol pattern_discovery {
+    type = "unsupervised";
+    algorithm = "hebbian";
+    target_populations = [
+        "memory_system.working_memory",
+        "memory_system.long_term_memory"
+    ];
+    learning_rate = 0.0005;
+    decay_rate = 0.0001;
+    normalization = "l2";
+    competition_strength = 0.2;
+    adaptation_threshold = 0.3;
+}
+
+# Training experiment configuration
+experiment mathematical_training {
+    description = "Complete mathematical model training experiment";
+    duration = 300000.0;
+    iterations = 10000;
+    
+    stimulus_protocol {
+        type = "mathematical_patterns";
+        patterns = [
+            "linear_functions",
+            "quadratic_functions",
+            "trigonometric_functions",
+            "exponential_functions",
+            "logarithmic_functions"
+        ];
+        presentation_time = 2000.0;
+        inter_stimulus_interval = 500.0;
+        repetitions = 200;
+        noise_level = 0.02;
+        randomization = true;
+        difficulty_progression = true;
+    }
+    
+    training_protocol = "mathematical_learning";
+    
+    analysis {
+        learning_curve = true;
+        weight_evolution = true;
+        classification_accuracy = true;
+        convergence_analysis = true;
+        error_analysis = true;
+        performance_metrics = true;
+        memory_efficiency = true;
+        computational_cost = true;
+    }
+}
+
+# Model saving configuration
+model_save {
+    enabled = true;
+    save_path = "mathematical_model.bll";
+    save_frequency = 100;
+    save_weights = true;
+    save_topology = true;
+    save_learning_state = true;
+    save_plasticity_state = true;
+    save_memory_state = true;
+    compression = true;
+    backup_count = 5;
+    include_metadata = true;
+    versioning = true;
+}
+
+# Checkpoint configuration
+checkpoint {
+    enabled = true;
+    checkpoint_path = "training_project/checkpoints/mathematical_checkpoint";
+    checkpoint_frequency = 50;
+    save_optimizer_state = true;
+    save_random_state = true;
+    save_network_state = true;
+    save_learning_progress = true;
+    save_experiment_state = true;
+    max_checkpoints = 20;
+    compression = true;
+    incremental_backup = true;
+    auto_recovery = true;
+}
+
+# Export trained model
+export_model {
+    enabled = true;
+    export_path = "training_project/exports/mathematical_trained_model";
+    format = "json";
+    include_weights = true;
+    include_topology = true;
+    include_metadata = true;
+    include_training_history = true;
+    include_performance_metrics = true;
+    include_analysis_results = true;
+    compression = false;
+    precision = "float32";
+    export_format_version = 2.1;
+}
+
+# Performance monitoring
+monitor training_progress {
+    populations = [
+        "mathematical_processor.input_layer",
+        "mathematical_processor.hidden_layer1",
+        "mathematical_processor.hidden_layer2",
+        "mathematical_processor.hidden_layer3",
+        "mathematical_processor.output_layer",
+        "memory_system.working_memory",
+        "memory_system.long_term_memory"
+    ];
+    metrics = [
+        "learning_rate_adaptation",
+        "weight_stability",
+        "classification_performance",
+        "memory_retention",
+        "plasticity_efficiency",
+        "convergence_rate",
+        "computational_efficiency",
+        "energy_consumption",
+        "error_reduction",
+        "pattern_recognition_accuracy"
+    ];
+    sampling_frequency = 10.0;
+    output_file = "training_monitor.log";
+    real_time_display = true;
+    max_error_rate = 0.1;
+    min_learning_rate = 0.0001;
+    max_computation_time = 1000.0;
+}
+
+# Real-time visualization
+visualization training_visualization {
+    enabled = true;
+    update_frequency = 5.0;
+    display_populations = [
+        "mathematical_processor.input_layer",
+        "mathematical_processor.output_layer"
+    ];
+    display_connections = [
+        "input_to_hidden1",
+        "hidden3_to_output"
+    ];
+    metrics_plots = [
+        "learning_curve",
+        "weight_evolution",
+        "error_reduction",
+        "accuracy_improvement"
+    ];
+    save_plots = true;
+    plot_path = "training_project/visualizations/";
+    plot_format = "png";
+    interactive_mode = false;
+}
+
+# Data logging configuration

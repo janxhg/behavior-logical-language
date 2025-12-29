@@ -1,0 +1,13 @@
+{
+  "model_type": "BrainLL_Network",
+  "format": "json",
+  "include_weights": true,
+  "include_topology": true,
+  "include_metadata": true,
+  "compression": false,
+  "precision": "float32",
+  "simulation_timestep": 0.1,
+  "gpu_acceleration": true,
+  "learning_enabled": true,
+  "timestamp": 1752569518
+}

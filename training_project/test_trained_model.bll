@@ -1,0 +1,117 @@
+# Test Configuration for Trained Mathematical Model
+# This file loads the trained model and runs inference tests
+
+# Global configuration for testing
+global {
+    simulation_time = 10000.0;  # 10 seconds for testing
+    time_step = 0.1;
+    learning_enabled = false;  # Disable learning during testing
+    plasticity_enabled = false;
+    memory_optimization = true;
+    gpu_acceleration = true;
+    parallel_processing = true;
+    random_seed = 123;  # Different seed for testing
+    debug_mode = true;
+    verbose_logging = true;
+    mode = "AGI";
+    realism_level = "low";
+    mathematical_precision = "high";
+}
+
+# Load the trained model
+load_model {
+    model_path = "models/mathematical_model.bll";
+    load_weights = true;
+    load_topology = true;
+    load_learning_state = false;  # Don't load learning state for inference
+    load_plasticity_state = false;
+    load_memory_state = true;
+    verify_integrity = true;
+    compatibility_check = true;
+}
+
+# Input interface for test data
+input_interface test_input {
+    target_population = "mathematical_processor.input_layer";
+    type = "pattern_sequence";
+    encoding = "rate_coding";
+    max_rate = 100.0;
+    min_rate = 0.0;
+    noise_level = 0.01;  # Lower noise for testing
+    normalization = "min_max";
+    update_frequency = 10.0;
+}
+
+# Output interface for test results
+output_interface test_output {
+    source_population = "mathematical_processor.output_layer";
+    type = "classification";
+    decoding = "rate_coding";
+    classes = ["result_class_1", "result_class_2", "result_class_3", "result_class_4"];
+    smoothing = "exponential";
+    smoothing_factor = 0.1;
+    threshold = 0.5;
+}
+
+# Test experiment configuration
+experiment model_testing {
+    description = "Testing the trained mathematical model with various inputs";
+    duration = 10000.0;
+    iterations = 100;
+    
+    stimulus_protocol {
+        type = "test_patterns";
+        patterns = [
+            "linear_test_functions",
+            "quadratic_test_functions",
+            "trigonometric_test_functions",
+            "exponential_test_functions",
+            "logarithmic_test_functions"
+        ];
+        presentation_time = 1000.0;
+        inter_stimulus_interval = 200.0;
+        repetitions = 20;
+        noise_level = 0.01;
+        randomization = true;
+        difficulty_progression = false;  # Use fixed difficulty for testing
+    }
+    
+    analysis {
+        classification_accuracy = true;
+        response_time = true;
+        confidence_scores = true;
+        error_analysis = true;
+        performance_metrics = true;
+        memory_efficiency = true;
+        computational_cost = true;
+        confusion_matrix = true;
+        precision_recall = true;
+    }
+}
+
+# Performance evaluation will be done through the experiment analysis
+
+# Test data logging will be handled by the monitor block
+
+# Visualization of test results
+visualization test_visualization {
+    enabled = true;
+    update_frequency = 1.0;
+    display_populations = [
+        "mathematical_processor.input_layer",
+        "mathematical_processor.output_layer"
+    ];
+    metrics_plots = [
+        "accuracy_over_time",
+        "confidence_distribution",
+        "response_time_histogram",
+        "confusion_matrix",
+        "error_analysis"
+    ];
+    save_plots = true;
+    plot_path = "training_project/test_visualizations/";
+    plot_format = "png";
+    interactive_mode = false;
+}
+
+# Results will be exported through the experiment configuration

@@ -1,0 +1,8 @@
+BrainLL Model Export Configuration
+=================================
+Format: json
+Export Path: training_project/exports/mathematical_trained_model
+Precision: float32
+Include Weights: Yes
+Include Topology: Yes
+Compression: No

@@ -1,0 +1,8 @@
+{
+  "iteration": 6200,
+  "checkpoint_frequency": 50,
+  "max_checkpoints": 20,
+  "save_optimizer_state": true,
+  "compression": true,
+  "timestamp": 1752569517
+}
